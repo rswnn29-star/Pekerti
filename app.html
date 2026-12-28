@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArthaLab XR — Lab AR/VR &amp; GenAI Manajemen Keuangan | STIMI-YAPMI Makassar</title>
+  <meta
+    name="description"
+    content="ArthaLab XR: Media pembelajaran interaktif AR/VR 3D berbasis Generative AI untuk mata kuliah Manajemen Keuangan (Capital Budgeting) di STIMI-YAPMI Makassar."
+  />
+  <link rel="icon" type="image/x-icon" href="assets/logo-stimi.ico" />
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/logo-stimi.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== BILAH ATAS ==================== -->
+    <header class="topbar">
+      <div class="brand">
+        <a href="index.html" class="brand-logo-link" title="Kembali ke Beranda ArthaLab XR">
+          <div class="brand-logo-stimi">
+            <img src="assets/logo-stimi.jpg" alt="Logo STIMI-YAPMI Makassar" onerror="this.onerror=null; this.src='assets/logo-stimi.png';" />
+          </div>
+        </a>
+        <div>
+          <div class="brand-title">ArthaLab <span>XR</span></div>
+          <div class="brand-sub">STIMI-YAPMI Makassar • Manajemen Keuangan (Capital Budgeting)</div>
+        </div>
+      </div>
+
+      <div class="topbar-mid">
+        <div class="timer-pill" title="Target pengalaman belajar mandiri 15–20 menit">
+          <span>⏱</span>
+          <span class="timer-clock" id="sessionTimer">00:00</span>
+          <span class="timer-target">/ 15–20 mnt</span>
+          <button class="btn-ghost" id="btnToggleTimer" title="Jeda / Lanjutkan timer">⏸</button>
+        </div>
+
+        <button class="ai-badge" id="btnOpenAiModal" title="Atur Integrasi Google Gemini AI (Opsional)">
+          <span class="ai-dot"></span>
+          <span id="aiModeLabel">Mode Demo Lokal (GenAI)</span>
+        </button>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="index.html" class="btn btn-sm" style="text-decoration:none;">← Beranda</a>
+        <button class="btn btn-ar" id="btnToggleAR">📷 Mode AR</button>
+        <button class="btn btn-sm" id="btnOpenGuide">Panduan</button>
+      </div>
+    </header>
+
+    <!-- ==================== ALUR MODUL 15–20 MENIT ==================== -->
+    <nav class="module-strip" id="moduleStrip" aria-label="Tahapan pembelajaran 15 hingga 20 menit"></nav>
+
+    <!-- ==================== RUANG KERJA UTAMA ==================== -->
+    <main class="workspace">
+      <!-- KOLOM KIRI: PANGGUNG 3D VR / AR -->
+      <section class="viewport-pane" aria-label="Visualisasi 3D Capital Budgeting">
+        <div class="scene-wrap" id="sceneWrap">
+          <!-- Latar kamera AR atau Meja AR simulasi -->
+          <video class="ar-video-bg" id="arVideoBg" autoplay playsinline muted></video>
+          <div class="ar-desk-backdrop" id="arDeskBackdrop"></div>
+          <div class="ar-reticle" aria-hidden="true">
+            <div class="ar-reticle-ring"></div>
+          </div>
+
+          <!-- Kanvas Three.js WebGL / Fallback 2.5D -->
+          <div class="scene-canvas-host" id="sceneCanvasHost"></div>
+
+          <!-- HUD Kiri Atas: Info Studi Kasus -->
+          <div class="hud-top-left">
+            <div class="scenario-kicker">
+              <span id="hudSourceBadge">STUDI KASUS INTI</span>
+              <span>•</span>
+              <span id="hudMacroBadge">Normal</span>
+            </div>
+            <div class="scenario-title" id="hudScenarioTitle">Ekspansi Strategis Nusantara Group</div>
+            <div class="scenario-stats">
+              <span class="hud-chip">WACC: <strong id="hudWacc">10,0%</strong></span>
+              <span class="hud-chip">Pagu: <strong id="hudBudget">Rp 1.500 jt</strong></span>
+              <span class="hud-chip">Portofolio: <strong id="hudSelectedCount">1/3 dipilih</strong></span>
+            </div>
+          </div>
+
+          <!-- HUD Kanan Atas: Preset Kamera 3D -->
+          <div class="hud-top-right">
+            <div class="cam-toolbar" role="group" aria-label="Preset sudut kamera 3D">
+              <button class="cam-btn active" data-cam="overview">3D Utama</button>
+              <button class="cam-btn" data-cam="npvCurve">Kurva NPV</button>
+              <button class="cam-btn" data-cam="budget">Anggaran</button>
+              <button class="cam-btn" data-cam="shock">Sudut Risiko</button>
+              <button class="cam-btn" data-cam="topdown">Atas</button>
+            </div>
+            <button class="btn btn-sm" id="btnToggleNominal">👁 Tampilkan Nominal vs PV</button>
+          </div>
+
+          <!-- Kontrol AR Mengambang (muncul hanya saat Mode AR aktif) -->
+          <div class="ar-floating-controls" id="arControls">
+            <div class="ar-ctrl-group">
+              <strong style="color:#fde047;">AR AKTIF</strong>
+              <span id="arSourceLabel" class="tag tag-amber">Simulasi Meja</span>
+            </div>
+            <div class="ar-ctrl-group">
+              <label for="arScaleSlider">Skala</label>
+              <input id="arScaleSlider" type="range" min="0.4" max="1.35" step="0.05" value="0.72" style="width:90px;" />
+            </div>
+            <div class="ar-ctrl-group">
+              <label for="arRotSlider">Putar</label>
+              <input id="arRotSlider" type="range" min="-180" max="180" step="5" value="0" style="width:90px;" />
+            </div>
+            <button class="btn btn-sm btn-primary" id="btnArSnapshot">📸 Snapshot</button>
+            <button class="btn btn-sm" id="btnExitAR">Keluar AR</button>
+          </div>
+
+          <!-- Petunjuk Singkat Navigasi 3D -->
+          <div class="hud-bottom-hint">
+            🖱 Drag: putar 360° • Scroll: zoom • Klik menara/pilar 3D untuk inspeksi &amp; edit arus kas
+          </div>
+        </div>
+
+        <!-- Bar Simulator Kejutan Ekonomi (Titik Interaksi #4) -->
+        <div class="shock-bar" id="shockBar">
+          <span class="shock-label">⚡ Kejutan Ekonomi:</span>
+          <!-- Diisi dinamis oleh app.js -->
+        </div>
+      </section>
+
+      <!-- KOLOM KANAN: PANEL KONTROL & PEMBELAJARAN -->
+      <aside class="side-pane" aria-label="Panel analisis dan modul belajar">
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" data-tab="explore" role="tab">📘 Modul</button>
+          <button class="tab-btn" data-tab="controls" role="tab">🎚 WACC</button>
+          <button class="tab-btn" data-tab="portfolio" role="tab">💼 Modal</button>
+          <button class="tab-btn" data-tab="genai" role="tab">✨ GenAI</button>
+          <button class="tab-btn" data-tab="summary" role="tab">🏆 Hasil</button>
+        </div>
+
+        <div class="panel-scroll" id="panelBody">
+          <!-- Diisi dinamis oleh app.js sesuai tab aktif -->
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- ==================== AREA CETAK BUKTI BELAJAR ==================== -->
+  <section class="print-report" id="printReport"></section>
+
+  <!-- ==================== MODAL PENGATURAN GENAI ==================== -->
+  <div class="modal-backdrop" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="aiModalTitle">✨ Pengaturan Generative AI</h3>
+        <button class="btn-ghost" data-close="aiModal" aria-label="Tutup">✕</button>
+      </div>
+      <p class="card-sub" style="margin-bottom:10px;">
+        <strong>ArthaLab XR</strong> mendukung dua lapis Generative AI fungsional:
+        (1) <em>Live Google Gemini API</em> dengan kunci Anda sendiri, dan
+        (2) <em>Generator Skenario &amp; Variasi Visual Adaptif Lokal</em> yang langsung berjalan tanpa kunci API agar tautan publik GitHub Pages selalu berfungsi.
+      </p>
+      <div class="notice" style="margin-bottom:12px;">
+        <strong>Keamanan &amp; Privasi:</strong> Tidak ada API key yang ditanam di kode sumber.
+        Kunci yang Anda masukkan hanya tersimpan di browser Anda sendiri dan dikirim langsung ke endpoint resmi Google Gemini API.
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label for="aiApiKeyInput">Google Gemini API Key (Opsional)</label>
+        <input id="aiApiKeyInput" type="password" placeholder="AIza... (kosongkan untuk Mode Demo Lokal)" autocomplete="off" />
+      </div>
+      <div class="form-grid" style="margin-bottom:12px;">
+        <div class="field">
+          <label for="aiModelSelect">Model Gemini</label>
+          <select id="aiModelSelect">
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Cepat &amp; Disarankan)</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+          </select>
+        </div>
+        <div class="field" style="display:flex;align-items:flex-end;">
+          <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;">
+            <input type="checkbox" id="aiPersistCheck" style="width:auto;" />
+            Ingat di perangkat ini (localStorage)
+          </label>
+        </div>
+      </div>
+      <div class="row-actions" style="justify-content:flex-end;">
+        <button class="btn" id="btnClearAiKey">Hapus Key</button>
+        <button class="btn btn-primary" id="btnSaveAiConfig">Simpan Pengaturan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KONFIRMASI / OPSI MODE AR ==================== -->
+  <div class="modal-backdrop" id="arModal" role="dialog" aria-modal="true" aria-labelledby="arModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="arModalTitle">📷 Pilih Mode Augmented Reality (WebAR)</h3>
+        <button class="btn-ghost" data-close="arModal" aria-label="Tutup">✕</button>
+      </div>
+      <p class="card-sub" style="margin-bottom:12px;">
+        Tampilkan pulau simulasi 3D Capital Budgeting di atas meja nyata atau gunakan simulasi AR jika Anda sedang memakai laptop tanpa kamera.
+      </p>
+      <div class="card" style="margin-bottom:10px;">
+        <div class="flex-between">
+          <div>
+            <strong>Status WebXR Perangkat:</strong>
+            <div class="proj-sector" id="webxrStatusText">Memeriksa dukungan WebXR...</div>
+          </div>
+          <span class="tag tag-cyan" id="rendererModeBadge">WebGL 3D</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button class="btn btn-ar btn-full" id="btnStartCamAR">🎥 Gunakan Kamera Belakang / Webcam (AR Passthrough)</button>
+        <button class="btn btn-primary btn-full" id="btnStartDeskAR">🪑 Preview Simulasi AR Meja (Tanpa Kamera)</button>
+        <button class="btn btn-emerald btn-full" id="btnStartWebXR" style="display:none;">🥽 Mulai Kamera AR (Perangkat Mendukung WebXR)</button>
+      </div>
+      <p class="proj-sector" style="margin-top:10px;line-height:1.45;">
+        Tips: Di smartphone Android/iOS melalui link publik HTTPS (seperti GitHub Pages), mode kamera langsung menampilkan objek 3D menara investasi di ruang nyata dan Anda dapat mengambil foto Snapshot PNG.
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PANDUAN CEPAT ==================== -->
+  <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="guideModalTitle">📘 Panduan Belajar 15–20 Menit</h3>
+        <button class="btn-ghost" data-close="guideModal" aria-label="Tutup">✕</button>
+      </div>
+      <p class="card-sub" style="margin-bottom:10px;">
+        <strong>ArthaLab XR</strong> dirancang untuk memecahkan kesulitan mahasiswa memahami <em>Capital Budgeting</em> (hubungan diskonto WACC, konflik NPV vs IRR, batas modal <em>Capital Rationing</em>, dan sensitivitas arus kas).
+      </p>
+      <ul class="mission-list" style="margin-bottom:14px;">
+        <li><strong>Titik Interaksi #1:</strong> Klik &amp; eksplorasi menara proyek 3D (A, B, C) dan aktifkan perbandingan Nominal vs Present Value.</li>
+        <li><strong>Titik Interaksi #2:</strong> Geser WACC &amp; klik pilar arus kas tahun 0–5 di 3D untuk mengedit angka dan memantau Kurva NPV 3D secara langsung.</li>
+        <li><strong>Titik Interaksi #3:</strong> Alokasikan kombinasi proyek di bawah pagu modal terbatas pada tab <em>Modal</em> lalu kunci keputusan.</li>
+        <li><strong>Titik Interaksi #4:</strong> Uji 5 tombol <em>Kejutan Ekonomi</em> di bawah panggung 3D untuk mengamati perubahan cuaca visual &amp; kelayakan.</li>
+        <li><strong>Titik Interaksi #5:</strong> Gunakan tab <em>GenAI</em> untuk membangkitkan skenario bisnis &amp; struktur 3D baru yang adaptif terhadap hasil belajar Anda.</li>
+      </ul>
+      <div class="row-actions" style="justify-content:flex-end;">
+        <button class="btn btn-primary" data-close="guideModal">Mulai Eksplorasi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Three.js CDN (dengan fallback otomatis ke 2.5D Isometric Canvas jika offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <!-- Modul Aplikasi ArthaLab XR (tanpa build step, aman di file:// & GitHub Pages) -->
+  <script src="js/finance-engine.js"></script>
+  <script src="js/curriculum.js"></script>
+  <script src="js/genai-engine.js"></script>
+  <script src="js/scene3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

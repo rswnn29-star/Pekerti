@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArthaLab XR — Lab AR/VR &amp; GenAI Manajemen Keuangan | STIMI-YAPMI Makassar</title>
+  <meta
+    name="description"
+    content="ArthaLab XR: Media pembelajaran interaktif AR/VR 3D dan Generative AI untuk mata kuliah Manajemen Keuangan (Capital Budgeting) di STIMI-YAPMI Makassar. Akses langsung tanpa login."
+  />
+
+  <link rel="icon" type="image/x-icon" href="assets/logo-stimi.ico" />
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/logo-stimi.png" />
+  <link rel="apple-touch-icon" href="assets/logo-stimi.png" />
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- ==================== NAVIGASI ATAS ==================== -->
+  <header class="nav-wrap">
+    <div class="container nav">
+      <a href="index.html" class="nav-brand">
+        <div class="logo-emblem">
+          <img
+            src="assets/logo-stimi.jpg"
+            alt="Logo STIMI-YAPMI Makassar"
+            onerror="this.onerror=null; this.src='assets/logo-stimi.png';"
+          />
+        </div>
+        <div>
+          <div class="brand-name">
+            ArthaLab <span>XR</span>
+            <span class="brand-chip">AR/VR + AI</span>
+          </div>
+          <div class="brand-campus">STIMI-YAPMI Makassar • Manajemen Keuangan</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#keunggulan">Keunggulan</a>
+        <a href="#interaksi">5 Interaksi</a>
+        <a href="#alur">Alur 15–20 Mnt</a>
+      </nav>
+
+      <a href="app.html" class="btn btn-primary btn-nav">
+        🚀 Masuk Lab →
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO ==================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill-row">
+            <span class="pill pill-cyan">📚 Manajemen Keuangan</span>
+            <span class="pill pill-emerald">🥽 Web VR 3D &amp; Web AR</span>
+            <span class="pill pill-gold">✨ Generative AI Adaptif</span>
+          </div>
+
+          <h1>
+            Belajar <span class="gradient-text">Capital Budgeting</span> dalam Ruang 3D Interaktif
+          </h1>
+
+          <p class="hero-lead">
+            <strong>ArthaLab XR</strong> adalah laboratorium pembelajaran imersif bagi mahasiswa
+            <strong>STIMI-YAPMI Makassar</strong> untuk memvisualisasikan nilai waktu uang, konflik
+            <em>NPV vs IRR</em>, alokasi modal terbatas (<em>Capital Rationing</em>), hingga uji
+            kejutan ekonomi secara nyata dengan dukungan Generative AI fungsional.
+          </p>
+
+          <div class="hero-actions">
+            <a href="app.html" class="btn btn-primary btn-lg">
+              🚀 Mulai Simulasi 3D Sekarang
+            </a>
+            <a href="app.html?mode=ar" class="btn btn-ar btn-lg">
+              📷 Coba Mode AR
+            </a>
+            <a href="#alur" class="btn btn-lg">
+              ⏱ Alur 15–20 Menit
+            </a>
+          </div>
+
+          <div class="hero-note">
+            <span>✅</span>
+            <span><strong>Akses Langsung Tanpa Login</strong> — tidak memerlukan username, password, atau instalasi aplikasi.</span>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-box">
+              <div class="stat-val">5</div>
+              <div class="stat-lbl">Titik Interaksi Aktif</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val">15–20m</div>
+              <div class="stat-lbl">Durasi Terstruktur</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val">3D + AR</div>
+              <div class="stat-lbl">WebGL &amp; Kamera</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val">GenAI</div>
+              <div class="stat-lbl">Kasus Adaptif</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KARTU IDENTITAS KAMPUS + PREVIEW VISUAL 3D -->
+        <aside class="showcase-card" aria-label="Identitas kampus STIMI-YAPMI Makassar">
+          <div class="campus-crest">
+            <img
+              src="assets/logo-stimi.jpg"
+              alt="Logo Resmi Sekolah Tinggi Ilmu Manajemen Indonesia YAPMI Makassar"
+              onerror="this.onerror=null; this.src='assets/logo-stimi.png';"
+            />
+          </div>
+          <p class="campus-title">STIMI-YAPMI Makassar</p>
+          <p class="campus-sub">Sekolah Tinggi Ilmu Manajemen Indonesia</p>
+
+          <div class="mini-xr-stage">
+            <div class="mini-towers" aria-hidden="true">
+              <div class="mini-tower">
+                <div class="mini-bar t-a"></div>
+                <span class="mini-lbl">PROYEK A</span>
+              </div>
+              <div class="mini-tower">
+                <div class="mini-bar t-b"></div>
+                <span class="mini-lbl">PROYEK B</span>
+              </div>
+              <div class="mini-tower">
+                <div class="mini-bar t-c"></div>
+                <span class="mini-lbl">PROYEK C</span>
+              </div>
+            </div>
+            <div class="mini-caption">
+              <span>NPV • IRR • PI • Payback</span>
+              <span style="color:#6ee7b7;font-weight:700;">● Siap Dieksplorasi</span>
+            </div>
+          </div>
+
+          <div class="showcase-meta">
+            <div class="meta-line">
+              <span>Mata Kuliah</span>
+              <strong>Manajemen Keuangan</strong>
+            </div>
+            <div class="meta-line">
+              <span>Topik Inti</span>
+              <strong>Capital Budgeting (Penganggaran Modal)</strong>
+            </div>
+            <div class="meta-line">
+              <span>Jenis Media</span>
+              <strong>Prototipe Web AR/VR + GenAI</strong>
+            </div>
+            <div class="meta-line">
+              <span>Autentikasi</span>
+              <strong style="color:#6ee7b7;">Tanpa Login (Akses Terbuka)</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== KEUNGGULAN UTAMA ==================== -->
+    <section class="section" id="keunggulan">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Arsitektur Pembelajaran</div>
+          <h2>Mengapa ArthaLab XR Efektif untuk Manajemen Keuangan?</h2>
+          <p>
+            Mengubah rumus abstrak di papan tulis menjadi keputusan investasi visual yang bisa
+            diputar, diubah, dan diuji secara langsung oleh mahasiswa.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feat-card">
+            <div class="feat-icon">🥽</div>
+            <h3>Web VR 3D Eksploratif</h3>
+            <p>
+              Tiga menara proyek sektoral lengkap dengan fondasi modal awal (CF₀), kolom arus kas
+              Nominal vs <em>Present Value</em>, Pilar Anggaran, dan Kurva Profil NPV 3D yang bisa diputar 360°.
+            </p>
+          </article>
+
+          <article class="feat-card amber">
+            <div class="feat-icon">📷</div>
+            <h3>Mode Web AR Instan</h3>
+            <p>
+              Tempatkan diorama proyek investasi di atas meja nyata melalui kamera perangkat dengan
+              kontrol skala, rotasi, dan unduhan <em>snapshot PNG</em> — plus simulasi meja untuk laptop.
+            </p>
+          </article>
+
+          <article class="feat-card violet">
+            <div class="feat-icon">✨</div>
+            <h3>GenAI Fungsional</h3>
+            <p>
+              Bukan sekadar chatbot. AI membangkitkan variasi studi kasus bisnis baru, angka arus
+              kas terkalibrasi, serta merender ulang bentuk bangunan 3D dan suasana risiko secara otomatis.
+            </p>
+          </article>
+
+          <article class="feat-card emerald">
+            <div class="feat-icon">🧮</div>
+            <h3>Kalkulasi Eksak 100%</h3>
+            <p>
+              NPV, IRR, MIRR, Payback, DPP, Profitability Index, dan optimasi portofolio dihitung oleh
+              mesin matematis deterministik — bebas risiko halusinasi angka dari AI.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5 TITIK INTERAKSI AKTIF ==================== -->
+    <section class="section" id="interaksi">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Pembelajaran Aktif</div>
+          <h2>5 Titik Interaksi yang Menuntut Keputusan Mahasiswa</h2>
+          <p>
+            Dirancang melampaui simulasi pasif: setiap manipulasi langsung mengubah kelayakan finansial
+            dan visualisasi 3D secara <em>real-time</em>.
+          </p>
+        </div>
+
+        <div class="interaction-grid">
+          <div class="ix-card">
+            <div class="ix-num">1</div>
+            <h4>Inspeksi Menara 3D</h4>
+            <p>Klik langsung Proyek A, B, atau C di arena 3D serta bandingkan batang Nominal vs <em>Present Value</em>.</p>
+          </div>
+          <div class="ix-card">
+            <div class="ix-num">2</div>
+            <h4>WACC &amp; Pilar Kas</h4>
+            <p>Geser WACC, pertumbuhan, dan inflasi, atau klik pilar tahun CF₀–CF₅ untuk mengedit arus kas langsung.</p>
+          </div>
+          <div class="ix-card">
+            <div class="ix-num">3</div>
+            <h4>Capital Rationing</h4>
+            <p>Pilih kombinasi proyek di bawah pagu modal terbatas lalu kunci keputusan untuk menerima evaluasi Coach AI.</p>
+          </div>
+          <div class="ix-card">
+            <div class="ix-num">4</div>
+            <h4>Kejutan Ekonomi</h4>
+            <p>Uji 5 skenario makro (kenaikan suku bunga, <em>booming</em>, gangguan pasok) dan amati perubahan atmosfer 3D.</p>
+          </div>
+          <div class="ix-card">
+            <div class="ix-num">5</div>
+            <h4>Variasi Kasus GenAI</h4>
+            <p>Bangkitkan studi kasus baru yang menargetkan kelemahan indikator CPMK dan hasilkan visual 3D baru.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ALUR 15-20 MENIT ==================== -->
+    <section class="section" id="alur">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Desain Pengalaman Mandiri</div>
+          <h2>Alur Pembelajaran Terstruktur 15–20 Menit</h2>
+          <p>
+            Dilengkapi penghitung waktu sesi, kuis <em>checkpoint</em>, skor penguasaan 4 CPMK, dan
+            bukti belajar siap cetak PDF.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">0–3 MENIT</div>
+            <h4>1. Orientasi 3D &amp; PV</h4>
+            <p>Eksplorasi 360° dan amati efek diskonto nilai waktu uang terhadap arus kas tahun 1–5.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">3–7 MENIT</div>
+            <h4>2. NPV vs IRR</h4>
+            <p>Geser WACC untuk menemukan titik <em>crossover</em> dan pahami konflik skala proyek.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">7–11 MENIT</div>
+            <h4>3. Capital Rationing</h4>
+            <p>Susun portofolio optimal di bawah batas modal menggunakan NPV &amp; Profitability Index.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">11–16 MENIT</div>
+            <h4>4. Risiko &amp; GenAI</h4>
+            <p>Jalankan <em>stress test</em> makro dan selesaikan studi kasus visual adaptif dari GenAI.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">16–20 MENIT</div>
+            <h4>5. Refleksi &amp; Bukti</h4>
+            <p>Tinjau skor CPMK, coba Mode AR, dan cetak/simpan PDF bukti penyelesaian belajar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CTA PENUTUP ==================== -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Siap Menguji Keputusan Investasi Anda?</h2>
+            <p>
+              Masuk langsung ke ruang simulasi <strong>ArthaLab XR</strong> tanpa login, tanpa daftar
+              akun, dan langsung kompatibel di laptop maupun smartphone.
+            </p>
+          </div>
+          <div class="cta-btns">
+            <a href="app.html" class="btn btn-primary btn-lg">
+              🚀 Buka Simulator 3D
+            </a>
+            <a href="app.html?mode=ar" class="btn btn-ar btn-lg">
+              📷 Luncurkan Mode AR
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo-emblem" style="width:40px;height:40px;border-radius:10px;">
+          <img
+            src="assets/logo-stimi.jpg"
+            alt="Logo STIMI-YAPMI Makassar"
+            onerror="this.onerror=null; this.src='assets/logo-stimi.png';"
+          />
+        </div>
+        <div>
+          <div style="font-size:13.5px;font-weight:800;">ArthaLab XR — STIMI-YAPMI Makassar</div>
+          <div class="footer-copy">Media Pembelajaran Interaktif Mata Kuliah Manajemen Keuangan (Capital Budgeting)</div>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="app.html">Simulator 3D</a>
+        <a href="app.html?mode=ar">Mode AR</a>
+        <a href="README.md">Panduan Hosting</a>
+        <a href="LAPORAN_ANALISIS.md">Laporan Analisis</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
